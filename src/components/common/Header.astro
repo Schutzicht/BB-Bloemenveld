@@ -16,6 +16,7 @@ const translatePath = useTranslatedPath(lang);
         </a>
       </div>
       
+      <!-- Desktop Navigation -->
       <nav class="hidden md:flex space-x-8 font-serif font-semibold text-sm items-center">
         <a href={translatePath('/de-bb/')} class="hover:text-accent transition-colors">{t('nav.bb')}</a>
         <a href={translatePath('/omgeving/')} class="hover:text-accent transition-colors">{t('nav.omgeving')}</a>
@@ -34,9 +35,78 @@ const translatePath = useTranslatedPath(lang);
       </nav>
 
       <!-- Mobile Menu Button -->
-      <button class="md:hidden p-2 text-primary hover:text-accent transition-colors">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <button id="mobile-menu-button" class="md:hidden p-2 text-primary hover:text-accent transition-colors relative z-[60]">
+        <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        <svg id="close-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
     </div>
   </header>
 </div>
+
+<!-- Mobile Menu Overlay -->
+<div id="mobile-menu" class="fixed inset-0 bg-secondary/95 backdrop-blur-2xl z-[55] flex flex-col items-center justify-center transition-all duration-500 opacity-0 pointer-events-none translate-x-full md:hidden">
+  <nav class="flex flex-col items-center space-y-8 font-serif font-bold text-2xl text-primary">
+    <a href={translatePath('/de-bb/')} class="mobile-nav-link hover:text-accent transition-colors">{t('nav.bb')}</a>
+    <a href={translatePath('/omgeving/')} class="mobile-nav-link hover:text-accent transition-colors">{t('nav.omgeving')}</a>
+    <a href={translatePath('/over-ons/')} class="mobile-nav-link hover:text-accent transition-colors">{t('nav.over-ons')}</a>
+    <a href={translatePath('/contact/')} class="mobile-nav-link hover:text-accent transition-colors">{t('nav.contact')}</a>
+    <a href={translatePath('/reserveren/')} class="mobile-nav-link bg-primary text-white px-10 py-4 rounded-full shadow-xl active:scale-95 transition-all">{t('nav.reserveren')}</a>
+    
+    <div class="flex space-x-6 pt-12 border-t border-primary/10 w-full justify-center">
+      {Object.entries(languages).map(([abbr, label]) => (
+        <a class={`text-sm uppercase tracking-widest ${lang === abbr ? 'font-black text-accent' : 'text-primary/40'}`} href={translatePath(Astro.url.pathname, abbr)}>
+          {label}
+        </a>
+      ))}
+    </div>
+  </nav>
+</div>
+
+<script>
+  function setupMobileMenu() {
+    const button = document.getElementById('mobile-menu-button');
+    const menu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+    const closeIcon = document.getElementById('close-icon');
+    const links = document.querySelectorAll('.mobile-nav-link');
+
+    if (!button || !menu || !menuIcon || !closeIcon) return;
+
+    function toggleMenu() {
+      const isOpen = menu.classList.contains('opacity-100');
+      
+      if (isOpen) {
+        // Close
+        menu.classList.remove('opacity-100', 'translate-x-0');
+        menu.classList.add('opacity-0', 'translate-x-full', 'pointer-events-none');
+        menuIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+        document.body.style.overflow = '';
+      } else {
+        // Open
+        menu.classList.remove('opacity-0', 'translate-x-full', 'pointer-events-none');
+        menu.classList.add('opacity-100', 'translate-x-0');
+        menuIcon.classList.add('hidden');
+        closeIcon.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    button.addEventListener('click', toggleMenu);
+
+    // Close menu when a link is clicked
+    links.forEach(link => {
+      link.addEventListener('click', () => {
+        if (!menu.classList.contains('pointer-events-none')) {
+          toggleMenu();
+        }
+      });
+    });
+  }
+
+  // Run on initial load
+  setupMobileMenu();
+
+  // Run on subsequent page navigations
+  document.addEventListener('astro:page-load', setupMobileMenu);
+</script>
