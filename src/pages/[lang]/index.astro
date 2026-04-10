@@ -1,0 +1,181 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+
+export function getStaticPaths() {
+  return [
+    { params: { lang: 'en' } },
+    { params: { lang: 'de' } },
+  ];
+}
+
+const { lang } = Astro.params;
+
+// Content dictionaries for the homepage
+const content = {
+  en: {
+    hero: "B&B ’t Bloemenveld offers you a warm stay amidst nature, space, and beautiful views.",
+    heroBtn: "Book Now",
+    introSub: "A dream spot shared with others",
+    introTitle: "On the edge of Ritthem",
+    introText: "Between alpacas, flowers, and vast fields, you experience real outdoor life. ’t Bloemenveld is a place to catch your breath. With breakfast on your terrace, the sun on your face, and maybe even a curious runner duck nearby. We love sharing this special place with others and hope you feel as at home here as we do.",
+    introLink: "View the B&B",
+    featuresSub: "Our B&B at a glance",
+    featuresTitle: "Comfort & Privacy",
+    ctaTitle: "Book your stay at ’t Bloemenveld",
+    ctaText: "Stay from two nights in a cozy apartment with views of nature and space.",
+    ctaBtn: "Book now",
+    f1Title: "Two comfortable bedrooms",
+    f1Desc: "With good beds, fresh linen, and storage space.",
+    f2Title: "Modern bathroom",
+    f2Desc: "Equipped with a walk-in shower and double sink.",
+    f3Title: "Fully equipped kitchen",
+    f3Desc: "Incl. microwave/oven, fridge with freezer, and Senseo.",
+    f4Title: "Airco & heating",
+    f4Desc: "In the living room and bedrooms for comfort in every season.",
+    f5Title: "Bicycle storage with charging point",
+    f5Desc: "Handy for those coming with an e-bike.",
+    f6Title: "Free wifi & private entrance",
+    f6Desc: "Always connected and plenty of privacy."
+  },
+  de: {
+    hero: "B&B ’t Bloemenveld bietet Ihnen einen herzlichen Aufenthalt inmitten von Natur, Weite und Aussicht.",
+    heroBtn: "Reservieren",
+    introSub: "Ein Traumort, der mit anderen geteilt wird",
+    introTitle: "Am Rande von Ritthem",
+    introText: "Zwischen Alpakas, Blumen und weiten Feldern erleben Sie das echte Landleben. ’t Bloemenveld ist ein Ort zum Durchatmen. Mit Frühstück auf Ihrer Terrasse, der Sonne im Gesicht und vielleicht sogar einer neugierigen Laufente in der Nähe. Wir teilen diesen besonderen Ort gerne mit anderen und hoffen, dass Sie sich hier genauso wohl fühlen wie wir.",
+    introLink: "B&B ansehen",
+    featuresSub: "Unser B&B auf einen Blick",
+    featuresTitle: "Komfort & Privatsphäre",
+    ctaTitle: "Buchen Sie Ihren Aufenthalt im ’t Bloemenveld",
+    ctaText: "Aufenthalt ab zwei Nächten in einer gemütlichen Wohnung mit Blick auf Natur und Weite.",
+    ctaBtn: "Jetzt buchen",
+    f1Title: "Zwei komfortable Schlafzimmer",
+    f1Desc: "Mit guten Betten, frischer Bettwäsche und Stauraum.",
+    f2Title: "Modernes Badezimmer",
+    f2Desc: "Ausgestattet mit begehbarer Dusche und Doppelwaschbecken.",
+    f3Title: "Voll ausgestattete Küche",
+    f3Desc: "Inkl. Kombi-Mikrowelle, Kühlschrank mit Gefrierfach und Senseo.",
+    f4Title: "Klimaanlage & Heizung",
+    f4Desc: "Im Wohnzimmer und in den Schlafzimmern für Komfort zu jeder Jahreszeit.",
+    f5Title: "Fahrradschuppen mit Ladestation",
+    f5Desc: "Praktisch für diejenigen, die mit dem E-Bike kommen.",
+    f6Title: "Kostenloses WLAN & eigener Eingang",
+    f6Desc: "Immer verbunden und viel Privatsphäre."
+  }
+};
+
+const c = content[lang as keyof typeof content];
+---
+
+<Layout title="Home">
+  <!-- Hero Section -->
+  <section class="relative h-[80vh] flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img 
+        src="/src/assets/images/uitzicht-vanaf-terras-bloemenveld.webp" 
+        alt="View from Terrace" 
+        class="w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 bg-black/50"></div>
+    </div>
+    
+    <div class="relative z-10 text-center text-white px-4 max-w-4xl">
+      <h1 class="text-4xl md:text-6xl font-serif font-bold mb-6 leading-tight drop-shadow-xl text-white">
+        {c.hero}
+      </h1>
+      <a 
+        href={`/${lang}/reserveren/`} 
+        class="inline-block bg-accent hover:bg-accent/90 text-white font-bold py-4 px-10 rounded-full transition transform hover:scale-105 shadow-xl text-lg"
+      >
+        {c.heroBtn}
+      </a>
+    </div>
+  </section>
+
+  <!-- Intro Section -->
+  <section class="py-24 px-4 bg-white relative">
+    <div class="max-w-4xl mx-auto text-center">
+      <h6 class="text-accent font-semibold tracking-widest uppercase text-sm mb-4 reveal reveal-up">{c.introSub}</h6>
+      <h2 class="text-4xl md:text-6xl font-serif font-bold text-primary mb-8 leading-tight reveal reveal-up delay-100">
+        {c.introTitle}
+      </h2>
+      <p class="text-xl text-gray-700 leading-relaxed mb-10 reveal reveal-up delay-200">
+        {c.introText}
+      </p>
+      <div class="reveal reveal-up delay-300">
+          <a 
+            href={`/${lang}/de-bb/`} 
+            class="inline-block text-primary font-bold border-b-2 border-primary hover:text-accent hover:border-accent transition pb-1 hover:-translate-y-1 transform duration-300"
+          >
+            {c.introLink}
+          </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="py-24 px-4 bg-secondary relative overflow-hidden">
+    <div class="absolute -top-40 -right-40 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-accent/5 rounded-full blur-3xl"></div>
+    
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div class="text-center mb-16 reveal reveal-up">
+        <h6 class="text-accent font-semibold tracking-widest uppercase text-sm mb-4">{c.featuresSub}</h6>
+        <h2 class="text-4xl md:text-5xl font-serif font-bold text-primary">{c.featuresTitle}</h2>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="bg-white/80 backdrop-blur-sm p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 reveal reveal-up delay-100 border border-white">
+          <h3 class="text-xl font-bold text-primary mb-3">{c.f1Title}</h3>
+          <p class="text-gray-600">{c.f1Desc}</p>
+        </div>
+        <div class="bg-white/80 backdrop-blur-sm p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 reveal reveal-up delay-200 border border-white">
+          <h3 class="text-xl font-bold text-primary mb-3">{c.f2Title}</h3>
+          <p class="text-gray-600">{c.f2Desc}</p>
+        </div>
+        <div class="bg-white/80 backdrop-blur-sm p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 reveal reveal-up delay-300 border border-white">
+          <h3 class="text-xl font-bold text-primary mb-3">{c.f3Title}</h3>
+          <p class="text-gray-600">{c.f3Desc}</p>
+        </div>
+        <div class="bg-white/80 backdrop-blur-sm p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 reveal reveal-up delay-400 border border-white">
+          <h3 class="text-xl font-bold text-primary mb-3">{c.f4Title}</h3>
+          <p class="text-gray-600">{c.f4Desc}</p>
+        </div>
+        <div class="bg-white/80 backdrop-blur-sm p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 reveal reveal-up delay-500 border border-white">
+          <h3 class="text-xl font-bold text-primary mb-3">{c.f5Title}</h3>
+          <p class="text-gray-600">{c.f5Desc}</p>
+        </div>
+        <div class="bg-white/80 backdrop-blur-sm p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 reveal reveal-up delay-600 border border-white">
+          <h3 class="text-xl font-bold text-primary mb-3">{c.f6Title}</h3>
+          <p class="text-gray-600">{c.f6Desc}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA section -->
+  <section class="relative py-32 px-4 overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img 
+        src="/src/assets/images/bloemenveld-boeken-cta-banner.png" 
+        alt="Book your stay" 
+        class="w-full h-full object-cover transform scale-105 hover:scale-100 transition-transform duration-1000"
+      />
+      <div class="absolute inset-0 bg-primary/40 backdrop-blur-[2px]"></div>
+    </div>
+    
+    <div class="relative z-10 max-w-4xl mx-auto text-center text-white">
+      <h2 class="text-4xl md:text-6xl font-serif font-bold mb-6 reveal reveal-up text-white">{c.ctaTitle}</h2>
+      <p class="text-xl mb-10 opacity-90 reveal reveal-up delay-200 text-white">{c.ctaText}</p>
+      <div class="reveal reveal-up delay-400">
+          <a 
+            href={`/${lang}/reserveren/`} 
+            class="inline-block bg-white text-primary hover:bg-accent hover:text-white font-bold py-5 px-14 rounded-full transition shadow-xl text-lg hover:-translate-y-1 transform duration-300 ring-4 ring-white/20 hover:ring-accent/40 hover:shadow-2xl"
+          >
+            {c.ctaBtn}
+          </a>
+      </div>
+    </div>
+  </section>
+</Layout>

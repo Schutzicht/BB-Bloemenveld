@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #5c7457;
+  --color-primary-hover: #4a5d46;
+  --color-secondary: #f4eee8;
+  --color-accent: #cd964a;
+  
+  /* Fonts - using standard accessible fonts but can be updated with exact matches */
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", "Lato", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-sans bg-secondary text-gray-900;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif text-primary;
+  }
+}
+
+/* --- Premium Reveal Animations --- */
+@layer utilities {
+  .reveal {
+    @apply opacity-0 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)];
+  }
+  
+  .reveal-up {
+    @apply translate-y-12;
+  }
+
+  .reveal-down {
+    @apply -translate-y-12;
+  }
+
+  .reveal-left {
+    @apply translate-x-12;
+  }
+
+  .reveal-right {
+    @apply -translate-x-12;
+  }
+  
+  .reveal-active {
+    @apply opacity-100 translate-y-0 translate-x-0;
+  }
+
+  /* Stagger delays */
+  .delay-100 { transition-delay: 100ms; }
+  .delay-200 { transition-delay: 200ms; }
+  .delay-300 { transition-delay: 300ms; }
+  .delay-400 { transition-delay: 400ms; }
+  .delay-500 { transition-delay: 500ms; }
+  .delay-600 { transition-delay: 600ms; }
+  .delay-700 { transition-delay: 700ms; }
+}

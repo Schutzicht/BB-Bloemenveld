@@ -1,0 +1,47 @@
+---
+import { getLangFromUrl, useTranslations, useTranslatedPath } from '../../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+---
+
+<footer class="bg-primary text-secondary pt-20 pb-10 px-4 mt-auto relative overflow-hidden">
+  <div class="absolute -top-40 -left-40 w-96 h-96 bg-accent/10 rounded-full blur-3xl"></div>
+  
+  <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left relative z-10">
+    <div class="reveal reveal-up">
+      <h3 class="text-2xl font-serif font-bold mb-6 text-white tracking-wide">B&B Bloemenveld</h3>
+      <p class="text-base/loose opacity-80 leading-relaxed font-light">
+        {lang === 'nl' ? 'Genieten van de Zeeuwse rust, dat ontdek je bij Bed & Breakfast Bloemenveld. Een plek om op adem te komen tussen de alpaca\'s en bloemenvelden.' : 
+        lang === 'en' ? 'Experience the tranquility of Zeeland at Bed & Breakfast Bloemenveld. A place to catch your breath among alpacas and flower fields.' :
+        'Die Ruhe Zeelands genießen, das entdeckst du im Bed & Breakfast Bloemenveld. Ein Ort zum Durchatmen zwischen Alpakas und Blumenfeldern.'}
+      </p>
+    </div>
+    
+    <div class="reveal reveal-up delay-200">
+      <h3 class="text-lg font-serif font-bold mb-6 text-white tracking-wide">Links</h3>
+      <ul class="space-y-4 text-sm font-light">
+        <li><a href={translatePath('/de-bb/')} class="hover:text-accent transition-colors duration-300">{t('nav.bb')}</a></li>
+        <li><a href={translatePath('/omgeving/')} class="hover:text-accent transition-colors duration-300">{t('nav.omgeving')}</a></li>
+        <li><a href={translatePath('/over-ons/')} class="hover:text-accent transition-colors duration-300">{t('nav.over-ons')}</a></li>
+        <li><a href={translatePath('/contact/')} class="hover:text-accent transition-colors duration-300">{t('nav.contact')}</a></li>
+      </ul>
+    </div>
+    
+    <div class="reveal reveal-up delay-400">
+      <h3 class="text-lg font-serif font-bold mb-6 text-white tracking-wide">Contact</h3>
+      <ul class="space-y-4 text-sm font-light opacity-80">
+        <li>Zuidwateringstraat 30</li>
+        <li>4389TV Ritthem</li>
+        <li><a href="mailto:info@tbloemenveld.nl" class="hover:text-accent transition-colors duration-300">info@tbloemenveld.nl</a></li>
+        <li><a href="tel:+31620770303" class="hover:text-accent transition-colors duration-300">+31 6 20770303</a></li>
+      </ul>
+    </div>
+  </div>
+  
+  <div class="max-w-6xl mx-auto mt-20 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-xs font-light opacity-60 relative z-10 reveal reveal-up delay-400">
+    <p>&copy; {new Date().getFullYear()} B&B Bloemenveld. Alle rechten voorbehouden.</p>
+    <p class="mt-4 md:mt-0">Website door <a href="https://agensea.nl" target="_blank" class="hover:text-accent transition-colors font-semibold">agensea.nl</a></p>
+  </div>
+</footer>

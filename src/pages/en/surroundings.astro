@@ -1,0 +1,179 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const cities = [
+  { name: "Vlissingen", dist: "4.5 km", desc: "Maritime city with the longest sea boulevard.", link: "https://www.google.com/maps/dir//Vlissingen" },
+  { name: "Middelburg", dist: "8 km", desc: "Historic capital full of monuments.", link: "https://www.google.com/maps/dir//Middelburg" },
+  { name: "Veere", dist: "15 km", desc: "Picturesque town on the Veerse Meer.", link: "https://www.google.com/maps/dir//Veere" }
+];
+
+const restaurants = [
+  { name: "Koffiehuis Sloehaven", dist: "1.2 km", desc: "Cozy place for lunch or a quick bite.", link: "https://www.koffiehuissloehaven.nl/" },
+  { name: "Gastrobar de Timmerfabriek", dist: "4.5 km", desc: "Industrial atmosphere and top gastronomy.", link: "https://www.detimmerfabriek.nl/" },
+  { name: "De Gevangentoren", dist: "5.0 km", desc: "Dining with a unique view over the Western Scheldt.", link: "https://www.degevangentoren.nl/" },
+  { name: "Zandpaviljoen Pier 7", dist: "5.5 km", desc: "Lounge sofas on the beach of Vlissingen.", link: "https://www.pier7.nl/" }
+];
+
+const sights = [
+  { name: "Fort Rammekens", dist: "1.5 km", desc: "The oldest sea fort in Western Europe.", link: "https://www.staatsbosbeheer.nl/natuurgebieden/walcheren" },
+  { name: "Zeedijk Ritthem", dist: "0.8 km", desc: "Watch giant sea ships from up close.", link: "https://www.zeeland.com/" },
+  { name: "Zeeuws maritime muZEEum", dist: "4.5 km", desc: "Everything about Zeeland's maritime past.", link: "https://www.muzeeum.nl/" }
+];
+---
+
+<Layout title="Surroundings">
+  <!-- Header Section -->
+  <section class="relative h-[65vh] flex items-end justify-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img 
+        src="/src/assets/images/IMG_9618.webp" 
+        alt="Surroundings B&B Bloemenveld" 
+        class="w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-white via-transparent to-black/30"></div>
+    </div>
+    <div class="relative z-10 text-center px-4 pb-20 reveal reveal-up">
+        <div class="bg-white/95 backdrop-blur-md p-10 md:p-14 rounded-[3.5rem] shadow-2xl max-w-4xl mx-auto border border-white/50 transform -translate-y-[-10%] relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-32 h-32 bg-accent/10 rounded-full blur-2xl"></div>
+            <h1 class="text-4xl md:text-6xl font-serif font-bold text-primary mb-6 text-balance">Discover the Beauty of Walcheren</h1>
+            <p class="text-xl text-gray-700 leading-relaxed font-light max-w-2xl mx-auto">
+                B&B ’t Bloemenveld is located in the quiet village of Ritthem, a hidden gem on Walcheren where nature, history, and the sea come together.
+            </p>
+        </div>
+    </div>
+  </section>
+
+  <!-- Intro Section -->
+  <section class="py-32 px-4 bg-white relative">
+    <div class="max-w-4xl mx-auto text-center reveal reveal-up delay-200">
+      <h6 class="text-accent font-semibold tracking-widest uppercase text-sm mb-6">ZEELAND TRANQUILITY & SPACE</h6>
+      <p class="text-2xl text-gray-800 leading-relaxed font-light mb-8">
+        From our B&B, you can walk or cycle straight into Zeeland's nature. Whether you are looking for the dynamics of the city or the silence of the forest and dunes, everything is within reach.
+      </p>
+      <div class="w-24 h-1 bg-accent/20 mx-auto rounded-full"></div>
+    </div>
+  </section>
+
+  <!-- Featured Nature Section -->
+  <section class="py-24 px-4 bg-secondary/30 relative overflow-hidden">
+    <div class="absolute -top-40 -left-40 w-80 h-80 bg-primary/5 rounded-full blur-3xl"></div>
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+      <div class="rounded-[2.5rem] overflow-hidden shadow-2xl aspect-video md:aspect-square reveal reveal-left">
+        <img 
+          src="/src/assets/images/IMG_9590.webp" 
+          alt="Nature reserve Rammekenshoek" 
+          class="w-full h-full object-cover transform hover:scale-105 transition-transform duration-1000"
+        />
+      </div>
+      <div class="reveal reveal-right delay-200">
+        <h6 class="text-accent font-semibold tracking-widest uppercase text-sm mb-4">NATURE NEARBY</h6>
+        <h2 class="text-4xl md:text-5xl font-serif font-bold text-primary mb-6">Nature reserve Rammekenshoek</h2>
+        <p class="text-lg text-gray-700 leading-relaxed mb-6">
+          A short distance from the B&B is the Rammekenshoek nature reserve. You can walk here past forest, creeks and salt marshes, with views of the Western Scheldt along the way.
+        </p>
+        <p class="text-lg text-gray-700 leading-relaxed mb-8 italic opacity-80">
+          In the area you will also find Fort Rammekens, the oldest sea fort in Western Europe. It is a quiet place to be outdoors and enjoy nature and the birds.
+        </p>
+        <a href="https://www.staatsbosbeheer.nl/natuurgebieden/walcheren" target="_blank" class="inline-flex items-center text-accent font-bold hover:translate-x-2 transition-transform duration-300">
+          DISCOVER THE AREA <span class="ml-3 text-xl">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Grid -->
+  <section class="py-32 px-4 relative">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-16">
+        
+        <!-- Cities -->
+        <div class="reveal reveal-up">
+          <h3 class="text-3xl font-serif font-bold text-primary mb-12 relative inline-block italic">
+            City Trip
+            <span class="absolute -bottom-2 left-0 w-16 h-1 bg-accent/30 rounded-full"></span>
+          </h3>
+          <div class="space-y-10">
+            {cities.map((item, index) => (
+              <div class={`group reveal reveal-up delay-${index * 100} hover:translate-x-2 transition-transform duration-500`}>
+                <div class="flex justify-between items-start mb-2">
+                  <h4 class="font-bold text-primary text-xl group-hover:text-accent transition-colors">{item.name}</h4>
+                  <span class="text-xs font-black tracking-widest text-accent bg-accent/10 px-3 py-1 rounded-full">{item.dist}</span>
+                </div>
+                <p class="text-sm text-gray-500 mb-4 font-light leading-relaxed">{item.desc}</p>
+                <a href={item.link} target="_blank" class="text-[10px] font-black tracking-widest text-primary/40 group-hover:text-accent flex items-center gap-2 transition-all uppercase">
+                  View route <span class="text-lg">→</span>
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Restaurants -->
+        <div class="reveal reveal-up delay-200">
+          <h3 class="text-3xl font-serif font-bold text-primary mb-12 relative inline-block italic">
+            Gastronomy
+            <span class="absolute -bottom-2 left-0 w-16 h-1 bg-accent/30 rounded-full"></span>
+          </h3>
+          <div class="space-y-10">
+            {restaurants.map((item, index) => (
+              <div class={`group reveal reveal-up delay-${index * 100} hover:translate-x-2 transition-transform duration-500`}>
+                <div class="flex justify-between items-start mb-2">
+                  <h4 class="font-bold text-primary text-xl group-hover:text-accent transition-colors">{item.name}</h4>
+                  <span class="text-xs font-black tracking-widest text-accent bg-accent/10 px-3 py-1 rounded-full">{item.dist}</span>
+                </div>
+                <p class="text-sm text-gray-500 mb-4 font-light leading-relaxed">{item.desc}</p>
+                <a href={item.link} target="_blank" class="text-[10px] font-black tracking-widest text-primary/40 group-hover:text-accent flex items-center gap-2 transition-all uppercase">
+                  Discover more <span class="text-lg">→</span>
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Sights -->
+        <div class="reveal reveal-up delay-400">
+          <h3 class="text-3xl font-serif font-bold text-primary mb-12 relative inline-block italic">
+            Seen & Done
+            <span class="absolute -bottom-2 left-0 w-16 h-1 bg-accent/30 rounded-full"></span>
+          </h3>
+          <div class="space-y-10">
+            {sights.map((item, index) => (
+              <div class={`group reveal reveal-up delay-${index * 100} hover:translate-x-2 transition-transform duration-500`}>
+                <div class="flex justify-between items-start mb-2">
+                  <h4 class="font-bold text-primary text-xl group-hover:text-accent transition-colors">{item.name}</h4>
+                  <span class="text-xs font-black tracking-widest text-accent bg-accent/10 px-3 py-1 rounded-full">{item.dist}</span>
+                </div>
+                <p class="text-sm text-gray-500 mb-4 font-light leading-relaxed">{item.desc}</p>
+                <a href={item.link} target="_blank" class="text-[10px] font-black tracking-widest text-primary/40 group-hover:text-accent flex items-center gap-2 transition-all uppercase">
+                  Discover more <span class="text-lg">→</span>
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Wandelen & Fietsen Section -->
+  <section class="py-32 px-4 bg-primary text-white relative overflow-hidden">
+    <div class="absolute -bottom-20 -right-20 w-96 h-96 bg-white/5 rounded-full blur-3xl"></div>
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 relative z-10">
+      <div class="bg-white/5 p-12 rounded-[2.5rem] backdrop-blur-md border border-white/10 reveal reveal-left">
+        <h3 class="text-3xl font-serif font-bold mb-6 italic text-white">Walking</h3>
+        <p class="text-lg leading-relaxed mb-10 font-light text-white">
+          Discover Zeeland's nature during a walk through Rammekenshoek and along the Zeedijk, with a view over the Western Scheldt and the old Fort Rammekens (±2 km, 30 min).
+        </p>
+        <a href="#" class="inline-block px-10 py-4 bg-accent text-white font-bold rounded-full hover:bg-white hover:text-primary transition-all shadow-xl">VIEW ROUTES</a>
+      </div>
+      <div class="bg-white/5 p-12 rounded-[2.5rem] backdrop-blur-md border border-white/10 reveal reveal-right delay-200">
+        <h3 class="text-3xl font-serif font-bold mb-6 italic text-white">Cycling</h3>
+        <p class="text-lg leading-relaxed mb-10 font-light text-white">
+          Ritthem is on several cycling routes, including the LF Coastal Route, perfect for exploring Walcheren on two wheels. Cycle to Vlissingen, Middelburg or along the dunes.
+        </p>
+        <a href="#" class="inline-block px-10 py-4 bg-accent text-white font-bold rounded-full hover:bg-white hover:text-primary transition-all shadow-xl">VIEW ROUTES</a>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,143 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const amenities = [
+  { 
+    title: "Küche mit allen grundlegenden Annehmlichkeiten", 
+    desc: "Die Küche ist mit einer Kombimikrowelle, einem Kühlschrank mit Gefrierfach, einem Elektrokochfeld und einer Krups Dolce Gusto Maschine für einen guten Start in den Tag ausgestattet." 
+  },
+  { 
+    title: "Wohnzimmer mit Sitzecke", 
+    desc: "Das Wohnzimmer ist mit einer gemütlichen Sitzecke eingerichtet und grenzt direkt an die Küche, ideal zum gemeinsamen Entspannen." 
+  },
+  { 
+    title: "Klimaanlage und Heizung in jedem Raum", 
+    desc: "Sowohl im Wohnzimmer als auch in beiden Schlafzimmern sorgt die Klimaanlage im Sommer für Kühlung und im Winter für Wärme." 
+  },
+  { 
+    title: "Kostenloses WLAN im gesamten Apartment", 
+    desc: "Während deines Aufenthalts bist du dank des kostenlosen WLANs immer verbunden." 
+  },
+  { 
+    title: "Private Terrasse mit Gartenmöbeln", 
+    desc: "Draußen hast du eine eigene Terrasse, wo du wunderbar sitzen und die Aussicht und die Ruhe genießen kannst." 
+  },
+  { 
+    title: "Fahrradabstellplatz mit Ladestation", 
+    desc: "Für dein (elektrisches) Fahrrad gibt es auf dem Hof einen Schuppen mit Lademöglichkeiten." 
+  }
+];
+
+const prices = [
+  { season: "Hochsaison", period: "Juli–Aug + Schulferien", price: "€155" },
+  { season: "Zwischensaison", period: "Apr–Jun & Sep–Okt", price: "€140" },
+  { season: "Nebensaison", period: "Jan–Mär & Nov–Dez", price: "€125" }
+];
+---
+
+<Layout title="Das B&B">
+  <!-- Header Section -->
+  <section class="relative h-[50vh] flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img 
+        src="/src/assets/images/IMG_9668.webp" 
+        alt="Das B&B" 
+        class="w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 bg-black/50"></div>
+    </div>
+    <div class="relative z-10 text-center text-white px-4">
+      <h1 class="text-4xl md:text-5xl font-serif font-bold mb-4 text-white">Über das Apartment</h1>
+      <p class="text-lg md:text-xl max-w-2xl mx-auto opacity-90">
+        Ein gemütliches Apartment mitten im Grünen, mit allem, was du für einen entspannten Aufenthalt brauchst.  <!-- About Section -->
+  <section class="py-24 px-4 bg-white relative">
+    <div class="max-w-4xl mx-auto text-center">
+      <h6 class="text-accent font-semibold tracking-widest uppercase text-sm mb-4 reveal reveal-up">ÜBER DAS APARTMENT</h6>
+      <h2 class="text-4xl md:text-5xl font-serif font-bold text-primary mb-8 reveal reveal-up delay-100">Komfort und Privatsphäre in ländlicher Umgebung</h2>
+      <p class="text-xl text-gray-700 leading-relaxed mb-6 reveal reveal-up delay-200">
+        Das Apartment besteht aus zwei Etagen mit eigenem Eingang, Wohnzimmer, Küche und zwei komfortablen Schlafzimmern. Ideal für Paare oder Familien bis zu 4 Personen.
+      </p>
+      <p class="text-lg text-gray-700 leading-relaxed italic reveal reveal-up delay-300">
+        Für unsere kleinsten Gäste stehen ein Babybett und ein Hochstuhl zur Verfügung, damit auch Familien mit kleinen Kindern bequem übernachten können.
+      </p>
+    </div>
+  </section>
+
+  <!-- Amenities Section -->
+  <section class="py-24 px-4 bg-secondary relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-80 h-80 bg-accent/5 blur-3xl rounded-full"></div>
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div class="text-center mb-16 reveal reveal-up">
+        <h2 class="text-4xl md:text-5xl font-serif font-bold text-primary">Ausstattung</h2>
+        <p class="text-gray-600 mt-4 text-lg font-light">In unserem Apartment findest du alles, was du für einen unabhängigen und entspannten Aufenthalt brauchst.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {amenities.map((item, index) => (
+          <div class={`bg-white/80 backdrop-blur-sm p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border border-white reveal reveal-up delay-${(index % 3 + 1) * 100}`}>
+            <h3 class="text-xl font-bold text-primary mb-3">{item.title}</h3>
+            <p class="text-gray-600 leading-relaxed font-light">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Tariffs & Rules Section -->
+  <section class="py-32 px-4 bg-white relative">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+      <div class="reveal reveal-left">
+        <h2 class="text-4xl font-serif font-bold text-primary mb-8 underline decoration-accent/20 underline-offset-8">Preise und Bedingungen</h2>
+        <div class="space-y-6">
+          {prices.map(item => (
+            <div class="flex justify-between items-center border-b border-gray-100 pb-4 group hover:border-accent transition-colors duration-300">
+              <div>
+                <h4 class="font-bold text-primary text-xl group-hover:text-accent transition-colors duration-300">{item.season}</h4>
+                <p class="text-sm text-gray-500 mt-1">{item.period}</p>
+              </div>
+              <div class="text-3xl font-serif font-bold text-accent">{item.price} <span class="text-sm font-sans font-normal text-gray-400">/Nacht</span></div>
+            </div>
+          ))}
+        </div>
+        
+        <div class="mt-12 bg-secondary/30 p-8 rounded-[2.5rem] border border-secondary shadow-sm">
+          <ul class="space-y-4 text-gray-700 font-light">
+            <li class="flex items-center gap-3"><span class="text-accent bg-white rounded-full w-2 h-2 flex items-center justify-center shadow-sm">•</span> Sonntags keine Anreise</li>
+            <li class="flex items-center gap-3"><span class="text-accent bg-white rounded-full w-2 h-2 flex items-center justify-center shadow-sm">•</span> Hunde nicht erlaubt</li>
+            <li class="flex items-center gap-3"><span class="text-accent bg-white rounded-full w-2 h-2 flex items-center justify-center shadow-sm">•</span> Rauchen im Innenbereich nicht gestattet</li>
+            <li class="flex items-center gap-3"><span class="text-accent bg-white rounded-full w-2 h-2 flex items-center justify-center shadow-sm">•</span> Kurtaxe: 3,37 € pro Person und Nacht</li>
+            <li class="flex items-center gap-3"><span class="text-accent bg-white rounded-full w-2 h-2 flex items-center justify-center shadow-sm">•</span> Kostenlose Parkplätze auf eigenem Gelände</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="reveal reveal-right delay-200 sticky top-32">
+        <div class="bg-primary text-white p-10 md:p-14 rounded-[2.5rem] shadow-2xl relative overflow-hidden">
+          <div class="absolute -top-20 -right-20 w-64 h-64 bg-white/5 rounded-full blur-2xl"></div>
+          
+          <h3 class="text-3xl font-serif font-bold mb-8 relative z-10 text-white">Immer inklusive</h3>
+          <ul class="space-y-4 opacity-90 relative z-10 font-light text-white">
+            <li class="flex items-start gap-4">Bezogene Betten (Bettwäsche)</li>
+            <li class="flex items-start gap-4">1 Handtuchset p.P. bei Ankunft</li>
+            <li class="flex items-start gap-4">Endreinigung</li>
+            <li class="flex items-start gap-4">WLAN & Klimaanlage</li>
+            <li class="flex items-start gap-4">Private Terrasse, Gartenmöbel und Grill</li>
+            <li class="flex items-start gap-4">Fahrradabstellplatz mit Ladestation</li>
+          </ul>
+          
+          <div class="mt-12 pt-10 border-t border-white/10 relative z-10">
+            <h3 class="text-3xl font-serif font-bold mb-6 italic text-white">Frühstück (optional)</h3>
+            <p class="mb-6 opacity-90 leading-relaxed font-light italic text-white">Genieße ein köstliches, frisches Frühstück mit regionalen Produkten.</p>
+            <div class="text-4xl font-serif font-bold mb-6 text-accent">€12.50 <span class="text-base font-sans font-normal text-white/70">pro Person</span></div>
+            <p class="text-sm italic opacity-60 text-white">Das Frühstück kann einfach bei deiner Reservierung im Voraus hinzugebucht oder bei Ankunft angefragt werden.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>efragt werden.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

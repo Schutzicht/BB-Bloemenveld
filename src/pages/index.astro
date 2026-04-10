@@ -1,0 +1,125 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<Layout title="Home">
+  <!-- Hero Section -->
+  <section class="relative h-[80vh] flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img 
+        src="/src/assets/images/uitzicht-vanaf-terras-bloemenveld.webp" 
+        alt="Uitzicht vanaf terras Bloemenveld" 
+        class="w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 bg-black/50"></div>
+    </div>
+    
+    <div class="relative z-10 text-center text-white px-4 max-w-4xl">
+      <h1 class="text-4xl md:text-6xl font-serif font-bold mb-6 leading-tight drop-shadow-xl text-white">
+        B&B ’t Bloemenveld biedt je een warm verblijf tussen natuur, ruimte en uitzicht.
+      </h1>
+      <a 
+        href="/reserveren/" 
+        class="inline-block bg-accent hover:bg-accent/90 text-white font-bold py-4 px-10 rounded-full transition transform hover:scale-105 shadow-xl text-lg"
+      >
+        Reserveren
+      </a>
+    </div>
+  </section>
+
+  <!-- Intro Section -->
+  <section class="py-24 px-4 bg-white relative">
+    <div class="max-w-4xl mx-auto text-center">
+      <h6 class="text-accent font-semibold tracking-widest uppercase text-sm mb-4 reveal reveal-up">Een droomplek gedeeld met anderen</h6>
+      <h2 class="text-4xl md:text-6xl font-serif font-bold text-primary mb-8 leading-tight reveal reveal-up delay-100">
+        Aan de rand van Ritthem
+      </h2>
+      <p class="text-xl text-gray-700 leading-relaxed mb-10 reveal reveal-up delay-200">
+        Tussen de alpaca’s, bloemen en uitgestrekte velden ervaar je het échte buitenleven. ’t Bloemenveld is een plek om op adem te komen. Met een ontbijtje op je terras, de zon op je gezicht en misschien zelfs een nieuwsgierige loopeend in de buurt. Wij delen deze bijzondere plek graag met anderen en hopen dat jij je hier net zo thuis voelt als wij.
+      </p>
+      <div class="reveal reveal-up delay-300">
+          <a 
+            href="/de-bb/" 
+            class="inline-block text-primary font-bold border-b-2 border-primary hover:text-accent hover:border-accent transition pb-1 hover:-translate-y-1 transform duration-300"
+          >
+            Bekijk de B&B
+          </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="py-24 px-4 bg-secondary relative overflow-hidden">
+    <div class="absolute -top-40 -right-40 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-accent/5 rounded-full blur-3xl"></div>
+    
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div class="text-center mb-16 reveal reveal-up">
+        <h6 class="text-accent font-semibold tracking-widest uppercase text-sm mb-4">Onze B&B in één oogopslag</h6>
+        <h2 class="text-4xl md:text-5xl font-serif font-bold text-primary">Comfort & Privacy</h2>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Feature 1 -->
+        <div class="bg-white/80 backdrop-blur-sm p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 reveal reveal-up delay-100 border border-white">
+          <h3 class="text-xl font-bold text-primary mb-3">Twee comfortabele slaapkamers</h3>
+          <p class="text-gray-600">Met goede bedden, fris beddengoed en opbergruimte.</p>
+        </div>
+        <!-- Feature 2 -->
+        <div class="bg-white/80 backdrop-blur-sm p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 reveal reveal-up delay-200 border border-white">
+          <h3 class="text-xl font-bold text-primary mb-3">Moderne badkamer</h3>
+          <p class="text-gray-600">Voorzien van inloopdouche en dubbele wastafel.</p>
+        </div>
+        <!-- Feature 3 -->
+        <div class="bg-white/80 backdrop-blur-sm p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 reveal reveal-up delay-300 border border-white">
+          <h3 class="text-xl font-bold text-primary mb-3">Volledig uitgeruste keuken</h3>
+          <p class="text-gray-600">Incl. combimagnetron, koelkast met vriesvak en Senseo.</p>
+        </div>
+        <!-- Feature 4 -->
+        <div class="bg-white/80 backdrop-blur-sm p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 reveal reveal-up delay-400 border border-white">
+          <h3 class="text-xl font-bold text-primary mb-3">Airco & verwarming</h3>
+          <p class="text-gray-600">In de woonkamer én slaapkamers voor elk seizoen comfort.</p>
+        </div>
+        <!-- Feature 5 -->
+        <div class="bg-white/80 backdrop-blur-sm p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 reveal reveal-up delay-500 border border-white">
+          <h3 class="text-xl font-bold text-primary mb-3">Fietsenstalling met oplaadpunt</h3>
+          <p class="text-gray-600">Handig voor wie met de e-bike komt.</p>
+        </div>
+        <!-- Feature 6 -->
+        <div class="bg-white/80 backdrop-blur-sm p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 reveal reveal-up delay-600 border border-white">
+          <h3 class="text-xl font-bold text-primary mb-3">Gratis wifi & eigen ingang</h3>
+          <p class="text-gray-600">Altijd verbonden én volop privacy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA section -->
+  <section class="relative py-32 px-4 overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img 
+        src="/src/assets/images/bloemenveld-boeken-cta-banner.png" 
+        alt="Boek jouw verblijf" 
+        class="w-full h-full object-cover transform scale-105 hover:scale-100 transition-transform duration-1000"
+      />
+      <div class="absolute inset-0 bg-primary/40 backdrop-blur-[2px]"></div>
+    </div>
+    
+    <div class="relative z-10 max-w-4xl mx-auto text-center text-white">
+      <h2 class="text-4xl md:text-6xl font-serif font-bold mb-6 reveal reveal-up text-white">Boek jouw verblijf op ’t Bloemenveld</h2>
+      <p class="text-xl mb-10 opacity-90 reveal reveal-up delay-200 text-white">Verblijf vanaf twee nachten in een sfeervol appartement met uitzicht op natuur en ruimte.</p>
+      <div class="reveal reveal-up delay-400">
+          <a 
+            href="/reserveren/" 
+            class="inline-block bg-white text-primary hover:bg-accent hover:text-white font-bold py-5 px-14 rounded-full transition shadow-xl text-lg hover:-translate-y-1 transform duration-300 ring-4 ring-white/20 hover:ring-accent/40 hover:shadow-2xl"
+          >
+            Reserveer nu
+          </a>
+      </div>
+    </div>
+  </section>
+</Layout>

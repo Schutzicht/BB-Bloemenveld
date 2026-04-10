@@ -1,0 +1,120 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Über uns">
+  <!-- Header Section -->
+  <section class="relative h-[50vh] flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img 
+        src="/src/assets/images/overons-header.webp" 
+        alt="Über uns" 
+        class="w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 bg-black/50"></div>
+    </div>
+    <div class="relative z-10 text-center text-white px-4">
+      <h1 class="text-4xl md:text-5xl font-serif font-bold mb-4 text-white">Über uns</h1>
+      <p class="text-lg md:text-xl max-w-2xl mx-auto opacity-90 font-medium">
+        Herzlich willkommen im B&B 't Bloemenveld
+      </p>
+    </div>
+  </section>
+
+  <!-- Story Section -->
+  <section class="py-32 px-4 bg-white overflow-hidden relative">
+    <div class="absolute -top-40 -right-40 w-96 h-96 bg-accent/5 rounded-full blur-3xl"></div>
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+      <div class="relative reveal reveal-left">
+        <div class="bg-secondary w-full aspect-[4/5] rounded-[3rem] transform rotate-3 absolute -z-10 -right-4 -top-4 opacity-50"></div>
+        <img 
+          src="/src/assets/images/IMG_1653-e1759490787437.webp" 
+          alt="Tonnie und Marjolein" 
+          class="w-full aspect-[4/5] object-cover rounded-[3rem] shadow-2xl relative z-10"
+        />
+      </div>
+      <div class="reveal reveal-right delay-200">
+        <h6 class="text-accent font-semibold tracking-widest uppercase text-sm mb-4">WER WIR SIND</h6>
+        <h2 class="text-4xl md:text-5xl font-serif font-bold text-primary mb-8 leading-tight">Ein Traum wird wahr</h2>
+        <div class="space-y-6 text-xl text-gray-700 leading-relaxed font-light">
+          <p>
+            Wir sind <strong>Tonnie und Marjolein</strong> und wohnen seit 2023 zusammen mit unseren zwei Töchtern an diesem wunderschönen Ort in Ritthem. Es war schon immer ein Traum, ein Bed & Breakfast zu eröffnen, und wie besonders ist es, dass wir diesen Traum nun wirklich leben dürfen.
+          </p>
+          <p>
+            Unser Hof ist umgeben von Grün, Blumen und geselligen Tieren. Auf der Weide laufen Alpakas, die fast jedes Jahr ein Fohlen bekommen. Außerdem scharren Hühner und Laufenten herum, was für ein lebendiges und ländliches Gefühl sorgt.
+          </p>
+          <p>
+            Was unseren Ort so einzigartig macht? Die Aussicht ändert sich mit den Jahreszeiten. Du siehst die Boote oberhalb des Deichs vorbeifahren, während du in der Ferne die offene Landschaft genießt. Wir fühlen uns hier zu Hause und hoffen, dass du dich bald auch so fühlst.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Elements Section -->
+  <section class="py-32 px-4 bg-secondary/50 relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-80 h-80 bg-primary/5 rounded-full blur-3xl"></div>
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div class="text-center mb-20 reveal reveal-up">
+        <h2 class="text-4xl md:text-5xl font-serif font-bold text-primary">Unser Ort in Zeeland</h2>
+        <p class="text-gray-600 mt-6 max-w-2xl mx-auto text-xl font-light">
+          Wir wohnen hier mit viel Freude im Grünen, ganz in der Nähe von Wald, Seedeich und Fort Rammekens. Diese Ruhe, die Aussicht und das Landleben möchten wir gerne mit anderen teilen.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-16 text-center">
+        <div class="space-y-6 reveal reveal-up delay-100">
+          <h3 class="text-2xl font-serif font-bold text-primary">Ruhe und Weite</h3>
+          <p class="text-gray-600 text-lg leading-relaxed font-light">Hier hörst du Vögel, keinen Verkehr. Genieße Stille, frische Luft und eine weite Aussicht.</p>
+        </div>
+        <div class="space-y-6 reveal reveal-up delay-200">
+          <h3 class="text-2xl font-serif font-bold text-primary">Alles in Reichweite</h3>
+          <p class="text-gray-600 text-lg leading-relaxed font-light">Radle einfach auf den Deich oder in den Wald. Schöne Dörfer und Städte wie Middelburg, Vlissingen und Zoutelande liegen in der Nähe.</p>
+        </div>
+        <div class="space-y-6 reveal reveal-up delay-300">
+          <h3 class="text-2xl font-serif font-bold text-primary">Natürlich genießen</h3>
+          <p class="text-gray-600 text-lg leading-relaxed font-light">Abends Sterne am Himmel, tagsüber Frühstück auf deiner eigenen Terrasse. Einfach und pur.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy Section -->
+  <section class="py-32 px-4 bg-white relative">
+    <div class="max-w-4xl mx-auto text-center reveal reveal-up">
+      <h2 class="text-4xl font-serif font-bold text-primary mb-10">Die Kraft der Einfachheit</h2>
+      <p class="text-2xl text-gray-700 leading-relaxed mb-16 italic font-light">
+        Im 't Bloemenveld geht es um aufrichtige Aufmerksamkeit, Ruhe und die kleinen Dinge, die wirklich zählen. Ein Buch in der Sonne lesen, ein frisches Ei zum Frühstück oder kurz einem Nachbarn zuwinken. Genau das macht diesen Ort so besonders.
+      </p>
+      <div class="pt-12 border-t border-secondary/50">
+        <p class="text-3xl font-serif font-bold text-accent tracking-tight italic">„Wir möchten vor allem, dass sich die Menschen wie zu Hause fühlen.“</p>
+      </div>
+    </div>
+    
+    <!-- Decorative Image -->
+    <div class="absolute right-0 bottom-0 w-80 opacity-20 pointer-events-none translate-x-1/4 translate-y-1/4">
+        <img src="/src/assets/images/pioenroos.webp" alt="" class="w-full" />
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-24 px-4 overflow-hidden">
+    <div class="max-w-6xl mx-auto bg-primary rounded-[3.5rem] p-16 md:p-24 text-center text-white relative overflow-hidden reveal reveal-up shadow-2xl">
+      <div class="absolute top-0 right-0 w-96 h-96 bg-accent/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+      <div class="absolute bottom-0 left-0 w-80 h-80 bg-white/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
+      <div class="relative z-10">
+        <h2 class="text-4xl md:text-6xl font-serif font-bold mb-8 text-white">Buche deinen Aufenthalt im 't Bloemenveld</h2>
+        <p class="text-xl opacity-90 mb-14 max-w-2xl mx-auto font-light text-white">
+          Übernachte ab zwei Nächten in einem gemütlichen Apartment mit Blick auf Natur und Weite.
+        </p>
+        <a href="/de/reservieren/" class="inline-block px-14 py-5 bg-accent text-white font-bold rounded-full hover:bg-white hover:text-primary transition-all duration-300 transform hover:scale-105 shadow-xl uppercase tracking-widest text-sm">
+          JETZT BUCHEN
+        </a>
+      </div>
+    </div>
+  </section>CHEN
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,143 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const amenities = [
+  { 
+    title: "Kitchen with all the Essentials", 
+    desc: "The kitchen includes a combination microwave, fridge with freezer compartment, electric cooktop, and a Krups Dolce Gusto coffee machine for a great start to the day." 
+  },
+  { 
+    title: "Living Room with Seating Area", 
+    desc: "The living room features a cozy seating area and connects directly to the kitchen—ideal for relaxing together." 
+  },
+  { 
+    title: "Air Conditioning and Heating in Every Room", 
+    desc: "In the living room and both bedrooms, air conditioning provides cooling in summer and heating in winter." 
+  },
+  { 
+    title: "Free Wi-Fi throughout the Apartment", 
+    desc: "Stay connected throughout your stay with free wireless internet." 
+  },
+  { 
+    title: "Private Terrace with Outdoor Furniture", 
+    desc: "Outside, you have your own terrace where you can sit back and enjoy the views and the peace and quiet." 
+  },
+  { 
+    title: "Bicycle Storage with Charging Point", 
+    desc: "For your (electric) bike, there’s a shed on the property with charging facilities." 
+  }
+];
+
+const prices = [
+  { season: "High season", period: "July–Aug + school holidays", price: "€155" },
+  { season: "Mid season", period: "Apr–Jun & Sep–Oct", price: "€140" },
+  { season: "Low season", period: "Jan–Mar & Nov–Dec", price: "€125" }
+];
+---
+
+<Layout title="The B&B">
+  <!-- Header Section -->
+  <section class="relative h-[50vh] flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img 
+        src="/src/assets/images/IMG_9668.webp" 
+        alt="De B&B" 
+        class="w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 bg-black/50"></div>
+    </div>
+    <div class="relative z-10 text-center text-white px-4">
+      <h1 class="text-4xl md:text-5xl font-serif font-bold mb-4 text-white">About the apartment</h1>
+      <p class="text-lg md:text-xl max-w-2xl mx-auto opacity-90">
+        A cozy apartment surrounded by greenery, with everything you need for a relaxing stay.
+      </p>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="py-24 px-4 bg-white relative">
+    <div class="max-w-4xl mx-auto text-center">
+      <h6 class="text-accent font-semibold tracking-widest uppercase text-sm mb-4 reveal reveal-up">ABOUT THE APARTMENT</h6>
+      <h2 class="text-4xl md:text-5xl font-serif font-bold text-primary mb-8 reveal reveal-up delay-100">Comfort and privacy in a rural setting</h2>
+      <p class="text-xl text-gray-700 leading-relaxed mb-6 reveal reveal-up delay-200">
+        The apartment spans two floors with a private entrance, living room, kitchen, and two comfortable bedrooms. Perfect for couples or families of up to 4 people.
+      </p>
+      <p class="text-lg text-gray-700 leading-relaxed italic reveal reveal-up delay-300">
+        For our youngest guests, a baby cot and a high chair are available, so families with young children can stay comfortably.
+      </p>
+    </div>
+  </section>
+
+  <!-- Amenities Section -->
+  <section class="py-24 px-4 bg-secondary relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-80 h-80 bg-accent/5 blur-3xl rounded-full"></div>
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div class="text-center mb-16 reveal reveal-up">
+        <h2 class="text-4xl md:text-5xl font-serif font-bold text-primary">Amenities</h2>
+        <p class="text-gray-600 mt-4 text-lg font-light">Our apartment has everything you need for a self-catering, relaxing stay.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {amenities.map((item, index) => (
+          <div class={`bg-white/80 backdrop-blur-sm p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border border-white reveal reveal-up delay-${(index % 3 + 1) * 100}`}>
+            <h3 class="text-xl font-bold text-primary mb-3">{item.title}</h3>
+            <p class="text-gray-600 leading-relaxed font-light">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Tariffs & Rules Section -->
+  <section class="py-32 px-4 bg-white relative">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+      <div class="reveal reveal-left">
+        <h2 class="text-4xl font-serif font-bold text-primary mb-8 underline decoration-accent/20 underline-offset-8">Tariffs and conditions</h2>
+        <div class="space-y-6">
+          {prices.map(item => (
+            <div class="flex justify-between items-center border-b border-gray-100 pb-4 group hover:border-accent transition-colors duration-300">
+              <div>
+                <h4 class="font-bold text-primary text-xl group-hover:text-accent transition-colors duration-300">{item.season}</h4>
+                <p class="text-sm text-gray-500 mt-1">{item.period}</p>
+              </div>
+              <div class="text-3xl font-serif font-bold text-accent">{item.price} <span class="text-sm font-sans font-normal text-gray-400">/night</span></div>
+            </div>
+          ))}
+        </div>
+        
+        <div class="mt-12 bg-secondary/30 p-8 rounded-[2.5rem] border border-secondary shadow-sm">
+          <ul class="space-y-4 text-gray-700 font-light">
+            <li class="flex items-center gap-3"><span class="text-accent bg-white rounded-full w-2 h-2 flex items-center justify-center shadow-sm">•</span> No Arrivals on Sundays</li>
+            <li class="flex items-center gap-3"><span class="text-accent bg-white rounded-full w-2 h-2 flex items-center justify-center shadow-sm">•</span> No Dogs Allowed</li>
+            <li class="flex items-center gap-3"><span class="text-accent bg-white rounded-full w-2 h-2 flex items-center justify-center shadow-sm">•</span> No Smoking Indoors</li>
+            <li class="flex items-center gap-3"><span class="text-accent bg-white rounded-full w-2 h-2 flex items-center justify-center shadow-sm">•</span> Tourist tax: €3.37 p.p.p.n</li>
+            <li class="flex items-center gap-3"><span class="text-accent bg-white rounded-full w-2 h-2 flex items-center justify-center shadow-sm">•</span> Free Parking on Site</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="reveal reveal-right delay-200 sticky top-32">
+        <div class="bg-primary text-white p-10 md:p-14 rounded-[2.5rem] shadow-2xl relative overflow-hidden">
+          <div class="absolute -top-20 -right-20 w-64 h-64 bg-white/5 rounded-full blur-2xl"></div>
+          
+          <h3 class="text-3xl font-serif font-bold mb-8 relative z-10 text-white">Always included</h3>
+          <ul class="space-y-4 opacity-90 relative z-10 font-light text-white">
+            <li class="flex items-start gap-4">Beds made up (bed linen included)</li>
+            <li class="flex items-start gap-4">1 towel set per person on arrival</li>
+            <li class="flex items-start gap-4">End-of-stay cleaning</li>
+            <li class="flex items-start gap-4">Wi-Fi & Airco</li>
+            <li class="flex items-start gap-4">Private terrace, patio set and BBQ</li>
+            <li class="flex items-start gap-4">Bicycle storage with charging point</li>
+          </ul>
+          
+          <div class="mt-12 pt-10 border-t border-white/10 relative z-10">
+            <h3 class="text-3xl font-serif font-bold mb-6 italic text-white">Breakfast (optional)</h3>
+            <p class="mb-6 opacity-90 leading-relaxed font-light italic text-white">Enjoy a delicious, fresh breakfast with local products.</p>
+            <div class="text-4xl font-serif font-bold mb-6 text-accent">€12.50 <span class="text-base font-sans font-normal text-white/70">per person</span></div>
+            <p class="text-sm italic opacity-60 text-white">Breakfast can easily be added to your reservation in advance or requested on arrival.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

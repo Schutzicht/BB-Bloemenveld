@@ -1,0 +1,143 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const amenities = [
+  { 
+    title: "Keuken met alle basisvoorzieningen", 
+    desc: "De keuken is voorzien van een combimagnetron, koelkast met vriesvak, elektrische kookplaat en een krups dolce gusto-apparaat voor een fijne start van de dag." 
+  },
+  { 
+    title: "Woonkamer met zithoek", 
+    desc: "De woonkamer is ingericht met een gezellige zithoek en grenst direct aan de keuken, ideaal om samen te ontspannen." 
+  },
+  { 
+    title: "Airco en verwarming in elke ruimte", 
+    desc: "Zowel in de woonkamer als in beide slaapkamers zorgt airconditioning voor verkoeling in de zomer en verwarming in de winter." 
+  },
+  { 
+    title: "Gratis wifi in het hele appartement", 
+    desc: "Tijdens je verblijf ben je altijd verbonden dankzij het gratis draadloze internet." 
+  },
+  { 
+    title: "Privéterras met tuinmeubilair", 
+    desc: "Buiten beschik je over een eigen terras waar je heerlijk kunt zitten en genieten van het uitzicht en de rust." 
+  },
+  { 
+    title: "Fietsenstalling met oplaadpunt", 
+    desc: "Voor je (elektrische) fiets is er een schuurtje met oplaadmogelijkheden aanwezig op het erf." 
+  }
+];
+
+const prices = [
+  { season: "Hoogseizoen", period: "juli–aug + schoolvakanties", price: "€155" },
+  { season: "Middenseizoen", period: "apr–jun & sep–okt", price: "€140" },
+  { season: "Laagseizoen", period: "jan–mrt & nov–dec", price: "€125" }
+];
+---
+
+<Layout title="De B&B">
+  <!-- Header Section -->
+  <section class="relative h-[50vh] flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img 
+        src="/src/assets/images/IMG_9668.webp" 
+        alt="De B&B" 
+        class="w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 bg-black/50"></div>
+    </div>
+    <div class="relative z-10 text-center text-white px-4">
+      <h1 class="text-4xl md:text-5xl font-serif font-bold mb-4 text-white">Over de B&B</h1>
+      <p class="text-lg md:text-xl max-w-2xl mx-auto opacity-90">
+        Een knus appartement midden in het groen, met alles wat je nodig hebt voor een ontspannen verblijf.
+      </p>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="py-24 px-4 bg-white relative">
+    <div class="max-w-4xl mx-auto text-center">
+      <h6 class="text-accent font-semibold tracking-widest uppercase text-sm mb-4 reveal reveal-up">OVER HET APPARTEMENT</h6>
+      <h2 class="text-4xl md:text-5xl font-serif font-bold text-primary mb-8 reveal reveal-up delay-100">Comfort en privacy in een landelijke setting</h2>
+      <p class="text-xl text-gray-700 leading-relaxed mb-6 reveal reveal-up delay-200">
+        Het appartement bestaat uit twee verdiepingen met een eigen ingang, woonkamer, keuken en twee comfortabele slaapkamers. Ideaal voor stellen of gezinnen tot 4 personen.
+      </p>
+      <p class="text-lg text-gray-700 leading-relaxed italic reveal reveal-up delay-300">
+        Voor onze kleinste gasten is er een babybedje en een kinderstoel aanwezig, zodat ook gezinnen met jonge kinderen comfortabel kunnen verblijven.
+      </p>
+    </div>
+  </section>
+
+  <!-- Amenities Section -->
+  <section class="py-24 px-4 bg-secondary relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-80 h-80 bg-accent/5 blur-3xl rounded-full"></div>
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div class="text-center mb-16 reveal reveal-up">
+        <h2 class="text-4xl md:text-5xl font-serif font-bold text-primary">Voorzieningen</h2>
+        <p class="text-gray-600 mt-4 text-lg">In ons appartement vind je alles wat je nodig hebt voor een zelfstandig en ontspannen verblijf.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {amenities.map((item, index) => (
+          <div class={`bg-white/80 backdrop-blur-sm p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border border-white reveal reveal-up delay-${(index % 3 + 1) * 100}`}>
+            <h3 class="text-xl font-bold text-primary mb-3">{item.title}</h3>
+            <p class="text-gray-600 leading-relaxed">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Tariffs & Rules Section -->
+  <section class="py-32 px-4 bg-white relative">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+      <div class="reveal reveal-left">
+        <h2 class="text-4xl font-serif font-bold text-primary mb-8">Tarieven en voorwaarden</h2>
+        <div class="space-y-6">
+          {prices.map(item => (
+            <div class="flex justify-between items-center border-b border-gray-100 pb-4 group hover:border-accent transition-colors duration-300">
+              <div>
+                <h4 class="font-bold text-primary text-xl group-hover:text-accent transition-colors duration-300">{item.season}</h4>
+                <p class="text-sm text-gray-500 mt-1">{item.period}</p>
+              </div>
+              <div class="text-3xl font-serif font-bold text-accent">{item.price} <span class="text-sm font-sans font-normal text-gray-400">/nacht</span></div>
+            </div>
+          ))}
+        </div>
+        
+        <div class="mt-12 bg-secondary/30 p-8 rounded-3xl border border-secondary">
+          <ul class="space-y-4 text-gray-700">
+            <li class="flex items-center gap-3"><span class="text-accent bg-white rounded-full w-2 h-2 flex items-center justify-center shadow-sm">•</span> Op zondag geen aankomsten</li>
+            <li class="flex items-center gap-3"><span class="text-accent bg-white rounded-full w-2 h-2 flex items-center justify-center shadow-sm">•</span> Geen honden toegestaan</li>
+            <li class="flex items-center gap-3"><span class="text-accent bg-white rounded-full w-2 h-2 flex items-center justify-center shadow-sm">•</span> Roken binnen niet toegestaan</li>
+            <li class="flex items-center gap-3"><span class="text-accent bg-white rounded-full w-2 h-2 flex items-center justify-center shadow-sm">•</span> Toeristenbelasting: €3,37 p.p.p.n</li>
+            <li class="flex items-center gap-3"><span class="text-accent bg-white rounded-full w-2 h-2 flex items-center justify-center shadow-sm">•</span> Gratis parkeren op eigen terrein</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="reveal reveal-right delay-200 sticky top-32">
+        <div class="bg-primary text-white p-10 md:p-14 rounded-[2.5rem] shadow-2xl relative overflow-hidden">
+          <div class="absolute -top-20 -right-20 w-64 h-64 bg-white/5 rounded-full blur-2xl"></div>
+          
+          <h3 class="text-3xl font-serif font-bold mb-8 relative z-10 text-white">Altijd inbegrepen</h3>
+          <ul class="space-y-4 opacity-90 relative z-10 text-white font-light">
+            <li class="flex items-start gap-3">Opgemaakte bedden (bedlinnen)</li>
+            <li class="flex items-start gap-3">1 handdoekenset p.p. bij aankomst</li>
+            <li class="flex items-start gap-3">Eindschoonmaak</li>
+            <li class="flex items-start gap-3">Wifi & Airco</li>
+            <li class="flex items-start gap-3">Privéterras, tuinset en BBQ</li>
+            <li class="flex items-start gap-3">Fietsenstalling met laadpunt</li>
+          </ul>
+          
+          <div class="mt-12 pt-10 border-t border-white/10 relative z-10">
+            <h3 class="text-3xl font-serif font-bold mb-6 text-white">Ontbijt (optioneel)</h3>
+            <p class="mb-6 opacity-90 leading-relaxed text-white">Geniet van een heerlijk, vers ontbijt met lokale producten.</p>
+            <div class="text-4xl font-serif font-bold mb-6 text-accent">€12,50 <span class="text-base font-sans font-normal text-white/70">per persoon</span></div>
+            <p class="text-sm italic opacity-60 text-white">Ontbijt kan eenvoudig vooraf bij uw reservering worden bijgeboekt of bij aankomst worden aangevraagd.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

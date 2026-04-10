@@ -1,0 +1,42 @@
+---
+import { getLangFromUrl, useTranslations, useTranslatedPath } from '../../i18n/utils';
+import { languages } from '../../i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+---
+
+<div class="fixed top-0 left-0 right-0 z-50 pt-4 px-4 pointer-events-none">
+  <header class="bg-secondary/70 backdrop-blur-xl text-primary max-w-6xl mx-auto py-3 px-6 rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-primary/10 transition-all duration-500 pointer-events-auto">
+    <div class="flex justify-between items-center">
+      <div class="flex items-center">
+        <a href={translatePath('/')} class="flex items-center gap-3 hover:opacity-80 transition-opacity">
+          <img src="/src/assets/images/Logo-bloemenveld-transparant-e1752581577693.png" alt="B&B Bloemenveld Logo" class="h-10 md:h-12 object-contain" />
+        </a>
+      </div>
+      
+      <nav class="hidden md:flex space-x-8 font-serif font-semibold text-sm items-center">
+        <a href={translatePath('/de-bb/')} class="hover:text-accent transition-colors">{t('nav.bb')}</a>
+        <a href={translatePath('/omgeving/')} class="hover:text-accent transition-colors">{t('nav.omgeving')}</a>
+        <a href={translatePath('/over-ons/')} class="hover:text-accent transition-colors">{t('nav.over-ons')}</a>
+        <a href={translatePath('/contact/')} class="hover:text-accent transition-colors">{t('nav.contact')}</a>
+        
+        <a href={translatePath('/reserveren/')} class="bg-primary text-white px-6 py-2.5 rounded-full hover:bg-accent hover:shadow-lg transition-all transform hover:-translate-y-0.5 active:scale-95">{t('nav.reserveren')}</a>
+        
+        <div class="flex space-x-3 border-l border-primary/20 pl-6 ml-2">
+          {Object.entries(languages).map(([abbr, label]) => (
+            <a class={`text-[10px] uppercase tracking-tighter hover:text-accent transition-all ${lang === abbr ? 'font-black text-primary border-b-2 border-accent' : 'text-primary/50'}`} href={translatePath(Astro.url.pathname, abbr)}>
+              {abbr}
+            </a>
+          ))}
+        </div>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button class="md:hidden p-2 text-primary hover:text-accent transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+    </div>
+  </header>
+</div>
